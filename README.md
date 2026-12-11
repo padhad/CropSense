@@ -204,11 +204,11 @@ git commit -m "Build CropSense dashboard"
 
 ```powershell
 git branch -M main
-git remote add origin <your-github-repository-url>
+git remote add origin https://github.com/padhad/CropSense.git
 git push -u origin main
 ```
 
-Replace `<your-github-repository-url>` with the repository URL you created.
+Replace https://github.com/padhad/CropSense.git with the repository URL you created.
 
 ## Vercel Deployment Instructions
 
@@ -223,7 +223,7 @@ The application is static and does not require a serverless function or backend.
 
 ## Live Website Link
 
-Live website: `[Add your Vercel deployment URL here]`
+Live website: https://cropsense-liard.vercel.app
 
 Do not add a deployment URL until the project has actually been deployed.
 
