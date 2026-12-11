@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CropSense combines historical agricultural climate data with upcoming weather and soil moisture forecasts.">
+    <title>CropSense | Smart Farming & Crop Condition Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to dashboard content</a>
+
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar" aria-label="Dashboard navigation">
+            <div class="sidebar-brand">
+                <div class="brand-mark" aria-hidden="true">CS</div>
+                <div>
+                    <p class="brand-name">CropSense</p>
+                    <p class="brand-tagline">Smart crop intelligence</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="CropSense sections">
+                <a class="nav-link is-active" href="#overview" data-section="overview">
+                    <span aria-hidden="true">01</span>
+                    Overview
+                </a>
+                <a class="nav-link" href="#historical-climate" data-section="historical-climate">
+                    <span aria-hidden="true">02</span>
+                    Historical Climate
+                </a>
+                <a class="nav-link" href="#soil-moisture" data-section="soil-moisture">
+                    <span aria-hidden="true">03</span>
+                    Soil Moisture
+                </a>
+                <a class="nav-link" href="#water-demand" data-section="water-demand">
+                    <span aria-hidden="true">04</span>
+                    Water Demand
+                </a>
+                <a class="nav-link" href="#solar-energy" data-section="solar-energy">
+                    <span aria-hidden="true">05</span>
+                    Solar Energy
+                </a>
+                <a class="nav-link" href="#about" data-section="about">
+                    <span aria-hidden="true">06</span>
+                    About CropSense
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Two-API agricultural dashboard</p>
+                <p>NASA POWER + Open-Meteo</p>
+            </div>
+        </aside>
+
+        <div class="dashboard">
+            <header class="topbar">
+                <button class="menu-button" id="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </button>
+
+                <div class="topbar-context">
+                    <p class="eyebrow">Agricultural data dashboard</p>
+                    <h1>CropSense</h1>
+                    <p class="header-tagline">Smart Farming &amp; Crop Condition Intelligence</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <div class="current-info">
+                        <p id="current-date">Current date</p>
+                        <p><span id="selected-location-label">Ipil, Zamboanga Sibugay</span> · Updated <span id="last-updated">Not yet updated</span></p>
+                    </div>
+
+                    <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
+                        <span aria-hidden="true">◐</span>
+                    </button>
+
+                    <button class="refresh-button" id="refresh-button" type="button">
+                        <span aria-hidden="true">↻</span>
+                        Refresh
+                    </button>
+                </div>
+            </header>
+
+            <main id="main-content">
+                <section class="hero-section section-anchor" id="overview" aria-labelledby="overview-title">
+                    <div class="hero-copy">
+                        <p class="eyebrow">Live climate and forecast intelligence</p>
+                        <h2 id="overview-title">Understand Your Field. Grow Smarter.</h2>
+                        <p>CropSense combines historical NASA POWER climate observations with an Open-Meteo forecast to make rainfall, temperature, solar radiation, evapotranspiration, and root-zone soil moisture easier to compare.</p>
+                        <div class="hero-meta" aria-label="Selected location and forecast period">
+                            <span id="hero-location">Ipil, Zamboanga Sibugay</span>
+                            <span id="hero-forecast-summary">Forecast period: 7 days</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual" aria-hidden="true">
+                        <div class="hero-orbit hero-orbit-one"></div>
+                        <div class="hero-orbit hero-orbit-two"></div>
+                        <div class="hero-visual-core">
+                            <span>CropSense</span>
+                            <strong>Field intelligence</strong>
+                        </div>
+                        <div class="hero-source hero-source-historical">Historical observations</div>
+                        <div class="hero-source hero-source-forecast">Upcoming forecast</div>
+                    </div>
+
+                    <div class="control-panel" aria-label="Dashboard data controls">
+                        <div class="control-group">
+                            <label for="location-select">Location</label>
+                            <select id="location-select" name="location">
+                                <option value="ipil">Ipil, Zamboanga Sibugay</option>
+                                <option value="davao">Davao City</option>
+                                <option value="cagayan-de-oro">Cagayan de Oro City</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="historical-range">Historical range</label>
+                            <select id="historical-range" name="historical-range">
+                                <option value="7">7 days</option>
+                                <option value="14">14 days</option>
+                                <option value="30" selected>30 days</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="forecast-range">Forecast range</label>
+                            <select id="forecast-range" name="forecast-range">
+                                <option value="24">24 hours</option>
+                                <option value="48">48 hours</option>
+                                <option value="168" selected>7 days</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="status-region" aria-live="polite" aria-atomic="true">
+                    <div class="loading-indicator" id="loading-indicator" hidden>
+                        <span class="loading-spinner" aria-hidden="true"></span>
+                        <span>Loading climate and forecast data…</span>
+                    </div>
+
+                    <div class="error-message" id="error-message" role="alert" hidden>
+                        <span aria-hidden="true">!</span>
+                        <p id="error-text">The dashboard could not load its data. Please check your connection and try again.</p>
+                    </div>
+                </div>
+
+                <section class="summary-section" aria-labelledby="summary-title">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">Current dashboard snapshot</p>
+                            <h2 id="summary-title">Conditions at a glance</h2>
+                        </div>
+                        <p>Metrics are calculated only from successfully retrieved API data.</p>
+                    </div>
+
+                    <div class="summary-grid">
+                        <article class="metric-card">
+                            <div class="metric-icon" aria-hidden="true">°C</div>
+                            <div>
+                                <p class="metric-label">Average Temperature</p>
+                                <p class="metric-value" id="average-temperature">—</p>
+                                <p class="metric-description" id="average-temperature-description">Awaiting historical climate data</p>
+                            </div>
+                        </article>
+
+                        <article class="metric-card">
+                            <div class="metric-icon" aria-hidden="true">雨</div>
+                            <div>
+                                <p class="metric-label">Total Forecast Rainfall</p>
+                                <p class="metric-value" id="total-rainfall">—</p>
+                                <p class="metric-description" id="total-rainfall-description">Awaiting forecast data</p>
+                            </div>
+                        </article>
+
+                        <article class="metric-card">
+                            <div class="metric-icon" aria-hidden="true">%</div>
+                            <div>
+                                <p class="metric-label">Average Root-Zone Soil Moisture</p>
+                                <p class="metric-value" id="average-soil-moisture">—</p>
+                                <p class="metric-description" id="average-soil-moisture-description">Awaiting forecast data</p>
+                            </div>
+                        </article>
+
+                        <article class="metric-card">
+                            <div class="metric-icon" aria-hidden="true">ET</div>
+                            <div>
+                                <p class="metric-label">Average Reference Evapotranspiration</p>
+                                <p class="metric-value" id="average-et0">—</p>
+                                <p class="metric-description" id="average-et0-description">Awaiting forecast data</p>
+                            </div>
+                        </article>
+
+                        <article class="metric-card">
+                            <div class="metric-icon" aria-hidden="true">RH</div>
+                            <div>
+                                <p class="metric-label">Average Relative Humidity</p>
+                                <p class="metric-value" id="average-humidity">—</p>
+                                <p class="metric-description" id="average-humidity-description">Awaiting historical climate data</p>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="dashboard-section section-anchor" id="historical-climate" aria-labelledby="historical-climate-title">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">NASA POWER · Daily historical observations</p>
+                            <h2 id="historical-climate-title">Historical Rainfall &amp; Temperature Trends</h2>
+                        </div>
+                        <p>Compare daily rainfall with average air temperature over the selected historical period.</p>
+                    </div>
+
+                    <article class="chart-card chart-card-wide">
+                        <div class="chart-card-header">
+                            <div>
+                                <h3>Rainfall and temperature pattern</h3>
+                                <p>Rainfall is shown in mm/day; temperature is shown in °C.</p>
+                            </div>
+                            <span class="data-badge">NASA POWER</span>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="rainfall-temperature-chart" role="img" aria-label="Combined chart of historical rainfall and temperature"></canvas>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="dashboard-section section-anchor" id="soil-moisture" aria-labelledby="soil-moisture-title">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">Open-Meteo · Hourly forecast</p>
+                            <h2 id="soil-moisture-title">Root-Zone Soil Moisture Monitor</h2>
+                        </div>
+                        <p>Track forecast soil moisture across three depth bands, converted from volumetric water content to percentage.</p>
+                    </div>
+
+                    <article class="chart-card chart-card-wide">
+                        <div class="chart-card-header">
+                            <div>
+                                <h3>Soil moisture by depth</h3>
+                                <p>Values are shown as percentage soil moisture for the selected forecast range.</p>
+                            </div>
+                            <span class="data-badge">Open-Meteo</span>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="soil-moisture-chart" role="img" aria-label="Line chart of soil moisture at three depths"></canvas>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="dashboard-section section-anchor" id="water-demand" aria-labelledby="water-demand-title">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">Open-Meteo · Daily reference indicator</p>
+                            <h2 id="water-demand-title">Rainfall vs. Reference Evapotranspiration</h2>
+                        </div>
+                        <p>Daily precipitation is compared with reference evapotranspiration. This is not actual crop water consumption.</p>
+                    </div>
+
+                    <article class="chart-card chart-card-wide">
+                        <div class="chart-card-header">
+                            <div>
+                                <h3>Reference water-balance indicator</h3>
+                                <p>Daily precipitation and reference ET0 totals are aggregated from hourly forecast values.</p>
+                            </div>
+                            <span class="data-badge warning-badge">Reference only</span>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="water-demand-chart" role="img" aria-label="Grouped bar chart comparing rainfall and reference evapotranspiration"></canvas>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="dashboard-section section-anchor" id="solar-energy" aria-labelledby="solar-energy-title">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">NASA POWER · Daily historical observations</p>
+                            <h2 id="solar-energy-title">Solar Energy Availability</h2>
+                        </div>
+                        <p>Historical solar radiation is converted from MJ/m²/day to kWh/m²/day.</p>
+                    </div>
+
+                    <article class="chart-card chart-card-wide">
+                        <div class="chart-card-header">
+                            <div>
+                                <h3>Daily solar energy availability</h3>
+                                <p>Energy availability is shown in kWh/m²/day.</p>
+                            </div>
+                            <span class="data-badge">NASA POWER</span>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="solar-energy-chart" role="img" aria-label="Area chart of historical solar energy availability"></canvas>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="dashboard-section insights-section section-anchor" id="insights" aria-labelledby="insights-title">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">Actual calculated observations</p>
+                            <h2 id="insights-title">Data Insights</h2>
+                        </div>
+                        <p>These statements are generated only from valid retrieved values and are not crop-health predictions.</p>
+                    </div>
+
+                    <div class="insights-grid" aria-live="polite">
+                        <article class="insight-card">
+                            <p class="insight-label">Highest historical rainfall</p>
+                            <p class="insight-value" id="insight-highest-rainfall">Awaiting data</p>
+                        </article>
+                        <article class="insight-card">
+                            <p class="insight-label">Warmest historical day</p>
+                            <p class="insight-value" id="insight-warmest-day">Awaiting data</p>
+                        </article>
+                        <article class="insight-card">
+                            <p class="insight-label">Lowest forecast root-zone moisture</p>
+                            <p class="insight-value" id="insight-lowest-moisture">Awaiting data</p>
+                        </article>
+                        <article class="insight-card">
+                            <p class="insight-label">Highest forecast rainfall day</p>
+                            <p class="insight-value" id="insight-highest-rainfall-day">Awaiting data</p>
+                        </article>
+                        <article class="insight-card">
+                            <p class="insight-label">Average reference evapotranspiration</p>
+                            <p class="insight-value" id="insight-average-et0">Awaiting data</p>
+                        </article>
+                        <article class="insight-card">
+                            <p class="insight-label">Highest historical solar radiation day</p>
+                            <p class="insight-value" id="insight-highest-solar">Awaiting data</p>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="dashboard-section about-section section-anchor" id="about" aria-labelledby="about-title">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">About the dashboard</p>
+                            <h2 id="about-title">A responsible agricultural intelligence tool</h2>
+                        </div>
+                    </div>
+
+                    <div class="about-grid">
+                        <article class="about-card">
+                            <h3>What CropSense does</h3>
+                            <p>CropSense presents historical climate observations and upcoming weather and soil moisture forecasts in one dashboard. It helps users compare conditions and explore reference water demand.</p>
+                        </article>
+
+                        <article class="about-card">
+                            <h3>Why this information matters</h3>
+                            <p>Rainfall, temperature, solar radiation, evapotranspiration, and soil moisture describe changing field conditions. Comparing them helps students and communities explore water-related patterns.</p>
+                        </article>
+
+                        <article class="about-card">
+                            <h3>What CropSense does not do</h3>
+                            <p>CropSense does not predict crop health, guarantee safe planting conditions, or replace local agricultural expertise. The water-balance indicator is a reference only.</p>
+                        </article>
+
+                        <article class="about-card">
+                            <h3>Data sources</h3>
+                            <p>Historical data comes from NASA POWER's daily agricultural endpoint. Forecast data comes from Open-Meteo. Both APIs are accessed directly in the browser without API keys.</p>
+                        </article>
+
+                        <article class="about-card about-card-wide">
+                            <h3>Forecast limitations and acknowledgments</h3>
+                            <p>Forecasts can change as weather models update, and soil moisture values are modeled estimates. CropSense combines them with NASA POWER historical observations for exploration, not guaranteed decisions. NASA POWER and Open-Meteo provide the underlying public data.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <footer class="dashboard-footer">
+                    <p>CropSense · Smart Farming &amp; Crop Condition Intelligence</p>
+                    <p>Built for agricultural learning, research, and community insight.</p>
+                </footer>
+            </main>
+        </div>
+    </div>
+
+    <noscript>
+        <p class="noscript-message">CropSense requires JavaScript to retrieve API data and render dashboard charts.</p>
+    </noscript>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="script.js" defer></script>
+</body>
+</html>
